@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarGard - Professional Window Film Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0056b3;
+            --secondary: #ff6600;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1;
+            border-radius: 4px;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: var(--dark);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #004494;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e55c00;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Page Content */
+        .page-content {
+            min-height: 60vh;
+            padding: 80px 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Products Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            height: 200px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Solutions Section */
+        .solutions {
+            background-color: var(--light);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .solution-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .solution-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .solution-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .benefit-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .benefit-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Blog Section */
+        .blog {
+            background-color: var(--light);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .blog-image {
+            height: 200px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .blog-meta {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* Dealers Section */
+        .dealers-search {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .dealers-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .dealer-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .dealer-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 400px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: var(--gray);
+        }
+
+        /* Associations Section */
+        .associations {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid #e9ecef;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .associations-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .association-logo {
+            width: 120px;
+            height: 60px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-weight: 700;
+            color: var(--gray);
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Page Content Styles */
+        .content-section {
+            margin-bottom: 60px;
+        }
+
+        .content-section h2 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .content-section p {
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                display: none;
+                padding-left: 20px;
+            }
+            
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                margin-bottom: 10px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+
+        /* Page-specific styles */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo" data-page="home">Solar<span>Gard</span></a>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li class="dropdown">
+                        <a href="#">Products <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" data-page="automotive-films">Automotive Films</a>
+                            <a href="#" data-page="residential-films">Residential Films</a>
+                            <a href="#" data-page="commercial-films">Commercial Films</a>
+                            <a href="#" data-page="marine-films">Marine Films</a>
+                            <a href="#" data-page="safety-films">Safety & Security Films</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">Solutions <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" data-page="for-home">For Your Home</a>
+                            <a href="#" data-page="for-car">For Your Car</a>
+                            <a href="#" data-page="for-business">For Your Business</a>
+                            <a href="#" data-page="for-boat">For Your Boat</a>
+                            <a href="#" data-page="for-safety">For Safety</a>
+                        </div>
+                    </li>
+                    <li><a href="#" data-page="benefits">Benefits</a></li>
+                    <li><a href="#" data-page="dealers">Dealers</a></li>
+                    <li><a href="#" data-page="blog">Blog</a></li>
+                    <li class="dropdown">
+                        <a href="#">Company <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" data-page="about">About Us</a>
+                            <a href="#" data-page="technology">Our Technology</a>
+                            <a href="#" data-page="careers">Careers</a>
+                            <a href="#" data-page="privacy">Privacy Policy</a>
+                        </div>
+                    </li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+                
+                <div class="header-actions">
+                    <a href="#" class="btn" data-page="find-dealer">Find a Dealer</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Clearshield® Pro Paint Protection Film</h1>
+                <p>Durable, cost-effective, road-proven PFF.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn" data-page="products">LEARN MORE</a>
+                    <a href="#" class="btn btn-secondary" data-page="find-dealer">FIND A DEALER</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section -->
+        <section class="section solutions">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What matters most to you...</h2>
+                    <p>We're On It!</p>
+                </div>
+                
+                <div class="solutions-grid">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>FOR YOUR HOME</h3>
+                        <p>Keep your home comfortable. Stop spaces entering from falling, and improve your own space.</p>
+                        <a href="#" class="btn" data-page="for-home" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3>FOR YOUR CAR</h3>
+                        <p>Keep your car protected. Block 90% of UV and harmful sun rays to protect your vehicle.</p>
+                        <a href="#" class="btn" data-page="for-car" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-ship"></i>
+                        </div>
+                        <h3>FOR YOUR BOAT</h3>
+                        <p>Enjoy personalized protection solutions, a multi-layer film for harsh marine environments.</p>
+                        <a href="#" class="btn" data-page="for-boat" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>FOR YOUR BUSINESS</h3>
+                        <p>Maintain temperature-controlled productive environments, and support professional exterior aesthetic.</p>
+                        <a href="#" class="btn" data-page="for-business" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>FOR YOUR SAFETY</h3>
+                        <p>Create protection from all kinds of living practices and market areas in front sunlight, rainwater, soil images.</p>
+                        <a href="#" class="btn" data-page="for-safety" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>KEY BENEFITS OF WINDOW FILM</h2>
+                </div>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-number">95%</div>
+                        <div class="benefit-title">HEAT REJECTION</div>
+                        <p>Reducing solar heat improves comfort and keeps you cool.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-number">30%</div>
+                        <div class="benefit-title">ENERGY COST SAVING</div>
+                        <p>Significant reduction in energy consumption for cooling.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-number">99%</div>
+                        <div class="benefit-title">UV PROTECTION</div>
+                        <p>Blocks harmful UV rays equivalent to SPF 250 for your interiors.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-number">85%</div>
+                        <div class="benefit-title">GLARE REDUCTION</div>
+                        <p>Reduces blinding glare for improved visibility and comfort.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="section products">
+            <div class="container">
+                <div class="section-title">
+                    <h2>OUR PRODUCTS</h2>
+                    <p>Explore our range of high-performance window films</p>
+                </div>
+                
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-film fa-3x"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>Automotive Films</h3>
+                            <p>Protect your vehicle's interior from sun damage and reduce heat for a more comfortable ride.</p>
+                            <a href="#" class="btn" data-page="automotive-films" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-building fa-3x"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>Commercial Films</h3>
+                            <p>Improve energy efficiency and comfort in commercial buildings with our advanced window films.</p>
+                            <a href="#" class="btn" data-page="commercial-films" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-home fa-3x"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>Residential Films</h3>
+                            <p>Enhance home comfort, protect furnishings, and reduce energy costs with our residential films.</p>
+                            <a href="#" class="btn" data-page="residential-films" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="section blog">
+            <div class="container">
+                <div class="section-title">
+                    <h2>FEATURED BLOG ARTICLES</h2>
+                </div>
+                
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-newspaper fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">May 15, 2023</div>
+                            <h3>5 Questions You Should Ask About Paint Protection Film</h3>
+                            <a href="#" data-page="blog">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-car fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">April 28, 2023</div>
+                            <h3>The Top 5 Benefits of Window Film for Your Car</h3>
+                            <a href="#" data-page="blog">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-home fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">March 12, 2023</div>
+                            <h3>How Solar Film Can Reduce Your Home Energy Costs by 30%</h3>
+                            <a href="#" data-page="blog">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Associations Section -->
+        <section class="associations">
+            <div class="container">
+                <h3>ASSOCIATIONS</h3>
+                <div class="associations-grid">
+                    <div class="association-logo">AIS</div>
+                    <div class="association-logo">DEVCA</div>
+                    <div class="association-logo">PRE</div>
+                    <div class="association-logo">COLD</div>
+                    <div class="association-logo">NMRG</div>
+                    <div class="association-logo">NGA</div>
+                    <div class="association-logo">PRSC</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>READY TO INSTALL?</h2>
+                <p>Find a certified SolarGard dealer near you and get professional installation for your window film needs.</p>
+                <a href="#" class="btn btn-secondary" data-page="find-dealer">FIND A DEALER</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Pages -->
+    <div id="products" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Our Products</h1>
+                    <p>Discover our complete range of high-performance window films for every application</p>
+                </div>
+                
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-car fa-3x"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>Automotive Films</h3>
+                            <p>Protect your vehicle's interior from sun damage and reduce heat for a more comfortable ride.</p>
+                            <a href="#" class="btn" data-page="automotive-films" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-home fa-3x"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>Residential Films</h3>
+                            <p>Enhance home comfort, protect furnishings, and reduce energy costs with our residential films.</p>
+                            <a href="#" class="btn" data-page="residential-films" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-building fa-3x"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>Commercial Films</h3>
+                            <p>Improve energy efficiency and comfort in commercial buildings with our advanced window films.</p>
+                            <a href="#" class="btn" data-page="commercial-films" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-ship fa-3x"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>Marine Films</h3>
+                            <p>Specialized films designed to withstand harsh marine environments and protect boat interiors.</p>
+                            <a href="#" class="btn" data-page="marine-films" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-shield-alt fa-3x"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>Safety & Security Films</h3>
+                            <p>Reinforce glass to resist impact, prevent break-ins, and protect against severe weather.</p>
+                            <a href="#" class="btn" data-page="safety-films" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Individual Product Pages -->
+    <div id="automotive-films" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Automotive Films</h1>
+                    <p>Protect your vehicle and enhance driving comfort with our premium automotive window films</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Why Choose SolarGard Automotive Films?</h2>
+                    <p>Our automotive window films are engineered to provide superior performance and protection for your vehicle. Whether you're looking to reduce heat, block harmful UV rays, or enhance privacy, we have the perfect solution for your needs.</p>
+                    
+                    <div class="benefits-grid" style="margin-top: 40px;">
+                        <div class="benefit-card">
+                            <div class="benefit-number">99%</div>
+                            <div class="benefit-title">UV PROTECTION</div>
+                            <p>Blocks harmful UV rays to protect your skin and prevent interior fading</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-number">60%</div>
+                            <div class="benefit-title">HEAT REDUCTION</div>
+                            <p>Significantly reduces solar heat for a more comfortable driving experience</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-number">90%</div>
+                            <div class="benefit-title">GLARE REDUCTION</div>
+                            <p>Minimizes eye strain from sun glare for safer driving conditions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Our Automotive Film Series</h2>
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-image">
+                                <i class="fas fa-sun fa-3x"></i>
+                            </div>
+                            <div class="product-content">
+                                <h3>ClearShield Pro</h3>
+                                <p>Premium paint protection film that preserves your vehicle's finish against chips, scratches, and environmental damage.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">
+                                <i class="fas fa-tint fa-3x"></i>
+                            </div>
+                            <div class="product-content">
+                                <h3>Ultra Performance</h3>
+                                <p>High-performance window tint with exceptional heat rejection and UV protection without compromising visibility.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">
+                                <i class="fas fa-shield-alt fa-3x"></i>
+                            </div>
+                            <div class="product-content">
+                                <h3>Security Series</h3>
+                                <p>Safety and security film that holds glass together upon impact, protecting occupants from flying glass fragments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Find an Automotive Installer</h2>
+                    <p>Our certified installers are trained to provide professional application of SolarGard automotive films. Use our dealer locator to find an installer near you.</p>
+                    <a href="#" class="btn" data-page="find-dealer" style="margin-top: 20px;">Find a Dealer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Other Product Pages (similar structure) -->
+    <div id="residential-films" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Residential Films</h1>
+                    <p>Enhance comfort, protect furnishings, and reduce energy costs in your home</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Benefits for Your Home</h2>
+                    <p>Our residential window films offer multiple benefits that make your home more comfortable, energy-efficient, and protected.</p>
+                    
+                    <div class="benefits-grid" style="margin-top: 40px;">
+                        <div class="benefit-card">
+                            <div class="benefit-number">30%</div>
+                            <div class="benefit-title">ENERGY SAVINGS</div>
+                            <p>Reduce cooling costs by blocking solar heat before it enters your home</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-number">99%</div>
+                            <div class="benefit-title">UV PROTECTION</div>
+                            <p>Protect your furniture, flooring, and artwork from fading and sun damage</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-number">85%</div>
+                            <div class="benefit-title">GLARE REDUCTION</div>
+                            <p>Enjoy natural light without the discomfort of harsh glare on screens and surfaces</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Find a Residential Installer</h2>
+                    <p>Our certified residential installers can help you select the perfect window film solution for your home and provide professional installation.</p>
+                    <a href="#" class="btn" data-page="find-dealer" style="margin-top: 20px;">Find a Dealer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solutions Pages -->
+    <div id="solutions" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Our Solutions</h1>
+                    <p>Tailored window film solutions for every need and application</p>
+                </div>
+                
+                <div class="solutions-grid">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>FOR YOUR HOME</h3>
+                        <p>Keep your home comfortable. Stop spaces entering from falling, and improve your own space.</p>
+                        <a href="#" class="btn" data-page="for-home" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3>FOR YOUR CAR</h3>
+                        <p>Keep your car protected. Block 90% of UV and harmful sun rays to protect your vehicle.</p>
+                        <a href="#" class="btn" data-page="for-car" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-ship"></i>
+                        </div>
+                        <h3>FOR YOUR BOAT</h3>
+                        <p>Enjoy personalized protection solutions, a multi-layer film for harsh marine environments.</p>
+                        <a href="#" class="btn" data-page="for-boat" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>FOR YOUR BUSINESS</h3>
+                        <p>Maintain temperature-controlled productive environments, and support professional exterior aesthetic.</p>
+                        <a href="#" class="btn" data-page="for-business" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>FOR YOUR SAFETY</h3>
+                        <p>Create protection from all kinds of living practices and market areas in front sunlight, rainwater, soil images.</p>
+                        <a href="#" class="btn" data-page="for-safety" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Individual Solution Pages -->
+    <div id="for-home" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Solutions for Your Home</h1>
+                    <p>Enhance comfort, protection, and energy efficiency in your home with our window film solutions</p>
+                </div>
+                
+                <div class="content-section">
+                    <div class="about-content">
+                        <div>
+                            <h2>Transform Your Living Space</h2>
+                            <p>Our residential window films are designed to address the unique challenges faced by homeowners. From excessive heat gain to fading furniture, we have solutions that make your home more comfortable and protected.</p>
+                            <p>With advanced nanotechnology and precision engineering, our films reject solar heat, block harmful UV rays, and reduce glare while maintaining your view and natural light.</p>
+                            <a href="#" class="btn" data-page="residential-films" style="margin-top: 20px;">View Residential Products</a>
+                        </div>
+                        <div class="about-image">
+                            <i class="fas fa-home fa-5x"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Key Benefits for Homeowners</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-number">30%</div>
+                            <div class="benefit-title">ENERGY SAVINGS</div>
+                            <p>Reduce cooling costs by blocking solar heat before it enters your home</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-number">99%</div>
+                            <div class="benefit-title">UV PROTECTION</div>
+                            <p>Protect your furniture, flooring, and artwork from fading and sun damage</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-number">85%</div>
+                            <div class="benefit-title">GLARE REDUCTION</div>
+                            <p>Enjoy natural light without the discomfort of harsh glare on screens and surfaces</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-number">95%</div>
+                            <div class="benefit-title">HEAT REJECTION</div>
+                            <p>Keep your home cooler and more comfortable during hot summer months</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Find a Residential Installer</h2>
+                    <p>Our certified residential installers can help you select the perfect window film solution for your home and provide professional installation.</p>
+                    <a href="#" class="btn" data-page="find-dealer" style="margin-top: 20px;">Find a Dealer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits Page -->
+    <div id="benefits" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Benefits of Window Film</h1>
+                    <p>Discover how window film can improve comfort, protection, and efficiency in any environment</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Comprehensive Protection and Performance</h2>
+                    <p>SolarGard window films offer a wide range of benefits that address common challenges in homes, vehicles, and commercial spaces. Our advanced technology provides solutions that go beyond simple window tinting.</p>
+                </div>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-number">95%</div>
+                        <div class="benefit-title">HEAT REJECTION</div>
+                        <p>Reducing solar heat improves comfort and keeps you cool.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-number">30%</div>
+                        <div class="benefit-title">ENERGY COST SAVING</div>
+                        <p>Significant reduction in energy consumption for cooling.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-number">99%</div>
+                        <div class="benefit-title">UV PROTECTION</div>
+                        <p>Blocks harmful UV rays equivalent to SPF 250 for your interiors.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-number">85%</div>
+                        <div class="benefit-title">GLARE REDUCTION</div>
+                        <p>Reduces blinding glare for improved visibility and comfort.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-number">100x</div>
+                        <div class="benefit-title">IMPACT RESISTANCE</div>
+                        <p>Security films can make glass up to 100 times more resistant to impact.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-number">5YR</div>
+                        <div class="benefit-title">WARRANTY</div>
+                        <p>Comprehensive warranty protection for peace of mind.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Applications Across Environments</h2>
+                    <div class="solutions-grid">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3>Residential Benefits</h3>
+                            <p>Reduce energy costs, protect furnishings from fading, increase comfort, and enhance privacy in your home.</p>
+                        </div>
+                        
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <h3>Automotive Benefits</h3>
+                            <p>Cooler interior temperatures, UV protection for skin and interiors, reduced glare, and enhanced privacy.</p>
+                        </div>
+                        
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h3>Commercial Benefits</h3>
+                            <p>Lower HVAC costs, increased employee comfort and productivity, reduced fading of merchandise and furnishings.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dealers Page -->
+    <div id="dealers" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Find a SolarGard Dealer</h1>
+                    <p>Locate certified installers in your area for professional window film installation</p>
+                </div>
+                
+                <div class="dealers-search">
+                    <h2>Search for Dealers</h2>
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label for="zipcode">Zip Code</label>
+                            <input type="text" id="zipcode" class="form-control" placeholder="Enter your zip code">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="radius">Search Radius</label>
+                            <select id="radius" class="form-control">
+                                <option value="10">10 miles</option>
+                                <option value="25">25 miles</option>
+                                <option value="50">50 miles</option>
+                                <option value="100">100 miles</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="product-type">Product Type</label>
+                            <select id="product-type" class="form-control">
+                                <option value="all">All Products</option>
+                                <option value="automotive">Automotive Films</option>
+                                <option value="residential">Residential Films</option>
+                                <option value="commercial">Commercial Films</option>
+                                <option value="marine">Marine Films</option>
+                                <option value="safety">Safety & Security Films</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn" id="search-dealers">Search Dealers</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dealers-list">
+                    <div class="dealer-card">
+                        <h3>SunShade Window Tinting</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Main Street, Anytown, CA 12345</p>
+                        <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                        <p><i class="fas fa-globe"></i> www.sunshadetinting.com</p>
+                        <p><strong>Services:</strong> Automotive, Residential</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">View Details</a>
+                    </div>
+                    
+                    <div class="dealer-card">
+                        <h3>ProTect Solutions</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 456 Oak Avenue, Somewhere, CA 12345</p>
+                        <p><i class="fas fa-phone"></i> (555) 987-6543</p>
+                        <p><i class="fas fa-globe"></i> www.protectsolutions.com</p>
+                        <p><strong>Services:</strong> Commercial, Safety & Security</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">View Details</a>
+                    </div>
+                    
+                    <div class="dealer-card">
+                        <h3>ClearView Window Films</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 789 Pine Road, Anycity, CA 12345</p>
+                        <p><i class="fas fa-phone"></i> (555) 456-7890</p>
+                        <p><i class="fas fa-globe"></i> www.clearviewfilms.com</p>
+                        <p><strong>Services:</strong> Automotive, Residential, Marine</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Find a Dealer Page -->
+    <div id="find-dealer" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Find a SolarGard Dealer</h1>
+                    <p>Locate certified installers in your area for professional window film installation</p>
+                </div>
+                
+                <div class="dealers-search">
+                    <h2>Search for Dealers</h2>
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label for="zipcode2">Zip Code</label>
+                            <input type="text" id="zipcode2" class="form-control" placeholder="Enter your zip code">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="radius2">Search Radius</label>
+                            <select id="radius2" class="form-control">
+                                <option value="10">10 miles</option>
+                                <option value="25">25 miles</option>
+                                <option value="50">50 miles</option>
+                                <option value="100">100 miles</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="product-type2">Product Type</label>
+                            <select id="product-type2" class="form-control">
+                                <option value="all">All Products</option>
+                                <option value="automotive">Automotive Films</option>
+                                <option value="residential">Residential Films</option>
+                                <option value="commercial">Commercial Films</option>
+                                <option value="marine">Marine Films</option>
+                                <option value="safety">Safety & Security Films</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn" id="search-dealers2">Search Dealers</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-placeholder" style="height: 400px; background-color: #e9ecef; display: flex; align-items: center; justify-content: center; margin: 40px 0; border-radius: 8px;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-map fa-3x" style="color: var(--gray); margin-bottom: 15px;"></i>
+                        <p>Interactive dealer map would be displayed here</p>
+                    </div>
+                </div>
+                
+                <div class="dealers-list">
+                    <div class="dealer-card">
+                        <h3>SunShade Window Tinting</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Main Street, Anytown, CA 12345</p>
+                        <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                        <p><i class="fas fa-globe"></i> www.sunshadetinting.com</p>
+                        <p><strong>Services:</strong> Automotive, Residential</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">View Details</a>
+                    </div>
+                    
+                    <div class="dealer-card">
+                        <h3>ProTect Solutions</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 456 Oak Avenue, Somewhere, CA 12345</p>
+                        <p><i class="fas fa-phone"></i> (555) 987-6543</p>
+                        <p><i class="fas fa-globe"></i> www.protectsolutions.com</p>
+                        <p><strong>Services:</strong> Commercial, Safety & Security</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">View Details</a>
+                    </div>
+                    
+                    <div class="dealer-card">
+                        <h3>ClearView Window Films</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 789 Pine Road, Anycity, CA 12345</p>
+                        <p><i class="fas fa-phone"></i> (555) 456-7890</p>
+                        <p><i class="fas fa-globe"></i> www.clearviewfilms.com</p>
+                        <p><strong>Services:</strong> Automotive, Residential, Marine</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog Page -->
+    <div id="blog" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>SolarGard Blog</h1>
+                    <p>Stay informed with the latest news, tips, and insights about window film technology</p>
+                </div>
+                
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-newspaper fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">May 15, 2023</div>
+                            <h3>5 Questions You Should Ask About Paint Protection Film</h3>
+                            <p>Before investing in paint protection film for your vehicle, make sure you're asking the right questions to get the best value and protection.</p>
+                            <a href="#">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-car fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">April 28, 2023</div>
+                            <h3>The Top 5 Benefits of Window Film for Your Car</h3>
+                            <p>Discover how automotive window film can protect your vehicle's interior, reduce heat, and enhance your driving experience.</p>
+                            <a href="#">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-home fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">March 12, 2023</div>
+                            <h3>How Solar Film Can Reduce Your Home Energy Costs by 30%</h3>
+                            <p>Learn how residential window film can significantly lower your cooling costs while improving comfort throughout your home.</p>
+                            <a href="#">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-building fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">February 22, 2023</div>
+                            <h3>Commercial Window Film: Enhancing Productivity and Efficiency</h3>
+                            <p>Explore how commercial window film solutions can create more comfortable work environments while reducing operational costs.</p>
+                            <a href="#">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-shield-alt fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">January 18, 2023</div>
+                            <h3>Safety and Security Films: More Than Just Protection</h3>
+                            <p>Discover how safety and security window films provide protection against break-ins, severe weather, and accidental impact.</p>
+                            <a href="#">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <i class="fas fa-ship fa-3x"></i>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">December 5, 2022</div>
+                            <h3>Marine Window Film: Protecting Your Vessel in Harsh Conditions</h3>
+                            <p>Learn how specialized marine window films can protect your boat's interior and improve visibility on the water.</p>
+                            <a href="#">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>About SolarGard</h1>
+                    <p>Leading the industry in window film technology and innovation for over 30 years</p>
+                </div>
+                
+                <div class="content-section">
+                    <div class="about-content">
+                        <div>
+                            <h2>Our Story</h2>
+                            <p>Founded in 1990, SolarGard has been at the forefront of window film technology, developing innovative solutions for automotive, residential, commercial, and marine applications. Our commitment to quality, performance, and customer satisfaction has made us a trusted name in the industry.</p>
+                            <p>With manufacturing facilities across the globe and a network of certified installers, we bring advanced window film technology to customers worldwide. Our research and development team continuously works to improve our products and develop new solutions for emerging challenges.</p>
+                            <a href="#" class="btn" data-page="technology" style="margin-top: 20px;">Our Technology</a>
+                        </div>
+                        <div class="about-image">
+                            <i class="fas fa-history fa-5x"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Our Mission</h2>
+                    <p>At SolarGard, our mission is to enhance comfort, protection, and efficiency through advanced window film technology. We strive to develop products that not only meet but exceed our customers' expectations while reducing environmental impact through energy savings.</p>
+                    
+                    <div class="benefits-grid" style="margin-top: 40px;">
+                        <div class="benefit-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="benefit-title">OUR VISION</div>
+                            <p>To be the global leader in window film innovation, setting the standard for performance and quality.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="benefit-title">OUR VALUES</div>
+                            <p>Quality, innovation, customer focus, and environmental responsibility guide everything we do.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="benefit-title">OUR COMMITMENT</div>
+                            <p>We stand behind our products with comprehensive warranties and exceptional customer support.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Industry Recognition</h2>
+                    <p>SolarGard has received numerous awards and certifications for product excellence, innovation, and environmental responsibility. Our products meet or exceed industry standards and are recognized by leading organizations worldwide.</p>
+                    
+                    <div class="associations" style="border: none; padding: 30px 0;">
+                        <div class="associations-grid">
+                            <div class="association-logo">AIS</div>
+                            <div class="association-logo">DEVCA</div>
+                            <div class="association-logo">PRE</div>
+                            <div class="association-logo">COLD</div>
+                            <div class="association-logo">NMRG</div>
+                            <div class="association-logo">NGA</div>
+                            <div class="association-logo">PRSC</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Contact Us</h1>
+                    <p>Get in touch with our team for product information, technical support, or general inquiries</p>
+                </div>
+                
+                <div class="content-section">
+                    <div class="about-content">
+                        <div>
+                            <h2>Get In Touch</h2>
+                            <p>Have questions about our products or need assistance? Our team is here to help. Fill out the form below and we'll get back to you as soon as possible.</p>
+                            
+                            <div class="contact-info" style="margin-top: 30px;">
+                                <p><strong><i class="fas fa-map-marker-alt"></i> Corporate Headquarters</strong><br>
+                                123 SolarGard Way<br>
+                                Clearview, CA 12345</p>
+                                
+                                <p><strong><i class="fas fa-phone"></i> Phone</strong><br>
+                                (800) 555-1234</p>
+                                
+                                <p><strong><i class="fas fa-envelope"></i> Email</strong><br>
+                                info@solargard.com</p>
+                                
+                                <p><strong><i class="fas fa-clock"></i> Business Hours</strong><br>
+                                Monday-Friday: 8:00 AM - 6:00 PM PST<br>
+                                Saturday: 9:00 AM - 2:00 PM PST</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form">
+                            <h3>Send Us a Message</h3>
+                            <form id="contactForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="name">Full Name *</label>
+                                        <input type="text" id="name" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email Address *</label>
+                                        <input type="email" id="email" class="form-control" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="subject">Subject</label>
+                                        <select id="subject" class="form-control">
+                                            <option value="general">General Inquiry</option>
+                                            <option value="product">Product Information</option>
+                                            <option value="technical">Technical Support</option>
+                                            <option value="warranty">Warranty Claim</option>
+                                            <option value="dealer">Dealer Information</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea id="message" class="form-control" required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Other Pages (Technology, Careers, Privacy Policy, etc.) -->
+    <div id="technology" class="page">
+        <div class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Our Technology</h1>
+                    <p>Advanced window film technology for superior performance and protection</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Innovation at the Core</h2>
+                    <p>SolarGard's commitment to research and development has resulted in groundbreaking technologies that set new standards in window film performance. Our proprietary manufacturing processes and advanced materials deliver exceptional results across all our product lines.</p>
+                    
+                    <div class="benefits-grid" style="margin-top: 40px;">
+                        <div class="benefit-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-atom"></i>
+                            </div>
+                            <div class="benefit-title">NANOTECHNOLOGY</div>
+                            <p>Our advanced nano-ceramic particles provide superior heat rejection without metallic content.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="benefit-title">MULTI-LAYER CONSTRUCTION</div>
+                            <p>Precision-engineered layers work together to provide comprehensive protection and performance.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="benefit-title">ADHESIVE TECHNOLOGY</div>
+                            <p>Our proprietary adhesives ensure bubble-free installation and long-term durability.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2>Research and Development</h2>
+                    <p>Our state-of-the-art R&D facilities allow us to continuously test and improve our products. We work with leading universities and research institutions to stay at the forefront of material science and window film technology.</p>
+                    
+                    <div class="about-content">
+                        <div class="about-image">
+                            <i class="fas fa-flask fa-5x"></i>
+                        </div>
+                        <div>
+                            <h3>Testing and Quality Assurance</h3>
+                            <p>Every SolarGard product undergoes rigorous testing to ensure it meets our high standards for performance and durability. Our testing protocols include:</p>
+                            <ul style="margin-left: 20px; margin-top: 15px;">
+                                <li>Accelerated weathering tests simulating years of sun exposure</li>
+                                <li>Heat rejection and UV blocking performance verification</li>
+                                <li>Adhesion and durability testing under extreme conditions</li>
+                                <li>Optical clarity and color stability assessments</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>PRODUCTS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="automotive-films">Automotive Films</a></li>
+                        <li><a href="#" data-page="residential-films">Residential Films</a></li>
+                        <li><a href="#" data-page="commercial-films">Commercial Films</a></li>
+                        <li><a href="#" data-page="marine-films">Marine Films</a></li>
+                        <li><a href="#" data-page="safety-films">Safety & Security Films</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>SOLUTIONS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="for-home">For Your Home</a></li>
+                        <li><a href="#" data-page="for-car">For Your Car</a></li>
+                        <li><a href="#" data-page="for-business">For Your Business</a></li>
+                        <li><a href="#" data-page="for-boat">For Your Boat</a></li>
+                        <li><a href="#" data-page="for-safety">For Safety</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>SUPPORT</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="find-dealer">Find a Dealer</a></li>
+                        <li><a href="#">Warranty Information</a></li>
+                        <li><a href="#">Care & Maintenance</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#" data-page="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>COMPANY</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#" data-page="technology">Our Technology</a></li>
+                        <li><a href="#" data-page="blog">Blog</a></li>
+                        <li><a href="#" data-page="careers">Careers</a></li>
+                        <li><a href="#" data-page="privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 SolarGard. All rights reserved. | <a href="#" data-page="privacy" style="color: #999;">Privacy Policy</a> | <a href="#" style="color: #999;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation System
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show home page by default
+            showPage('home');
+            
+            // Set up navigation
+            const navLinks = document.querySelectorAll('a[data-page]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                });
+            });
+            
+            // Mobile menu toggle
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.classList.toggle('active');
+            });
+            
+            // Mobile dropdown toggle
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault();
+                        this.classList.toggle('active');
+                    }
+                });
+            });
+            
+            // Dealer search functionality
+            document.getElementById('search-dealers').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Searching for dealers near you... This would display real results in a full implementation.');
+            });
+            
+            document.getElementById('search-dealers2').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Searching for dealers near you... This would display real results in a full implementation.');
+            });
+            
+            // Contact form submission
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+            });
+            
+            // Function to show specific page and hide others
+            function showPage(pageId) {
+                // Hide all pages
+                const pages = document.querySelectorAll('.page');
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show requested page
+                document.getElementById(pageId).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        });
+    </script>
+</body>
+</html>
